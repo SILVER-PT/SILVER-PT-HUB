@@ -237,6 +237,7 @@ export function AnatomyPicker({ selected, onToggle, defaultSex = "M", height = 4
       <T muted style={{ fontSize: 12, textAlign: "center", minHeight: 18 }}>
         {last ? `${last.name} → ${last.district}${selected.includes(last.district) ? " (selezionato)" : ""}` : "Tocca un muscolo: dove serve si apre la lente d'ingrandimento"}
       </T>
+      <T muted style={{ fontSize: 10, opacity: 0.5 }}>mappa v27 · {Object.values(ANATOMY).reduce((n, f) => n + f.regions.length, 0)} zone</T>
       <AnatomyLens visible={!!lens} onClose={() => setLens(null)} sex={sex} view={view} groupId={lens || ""} selected={selected} single={single}
         onChoose={(d, fo) => onToggle(d, fo)} />
     </View>
